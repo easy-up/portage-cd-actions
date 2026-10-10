@@ -185,6 +185,12 @@ Functionality to the underlying execution of Portage CD can be modified using Gi
 | deploy_enabled            | Bool   |               | Enable/Disable the deploy pipeline                                             |
 | gatecheck_config_filename | String |               | The filename for the gatecheck config                                          |
 | docker_auth_json          | string |               | The Docker config with credentials that will be used for ~/.docker/config.json |
+| deploy_validation         | String |               | `enforce` (default) or `report`: report never blocks the deploy webhooks       |
+| deploy_policy_url         | String |               | Download the gatecheck config from this URL; a failed download fails the step  |
+| deploy_policy_auth_var    | String |               | Env var name holding the policy credential (defaults to the webhook's)         |
+| deploy_wait_for_image     | Bool   |               | Wait for the built image in the registry before invoking deploy webhooks       |
+| deploy_wait_for_image_timeout | String |           | Maximum wait for the published image, e.g. `10m`                               |
+| deploy_fail_on_verdict    | Bool   |               | Fail the step when a deploy webhook returns a `fail` verdict                   |
 | redact_cve_ids            | Bool   | `true`        | Replace vulnerability IDs with `[redacted]` in CI logs (see below)             |
 
 ### Vulnerability ID redaction
