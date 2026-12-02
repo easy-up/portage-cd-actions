@@ -65,7 +65,7 @@ inputs:
     description: The target build stage to build
 runs:
   using: docker
-  image: docker://ghcr.io/easy-up/portage-action:podman-belay-main-latest
+  image: docker://ghcr.io/easy-up/portage-cd-actions:podman-belay-main-latest
   args: []
   env:
     CONTAINER_REGISTRY: ${{ inputs.container_registry }}
