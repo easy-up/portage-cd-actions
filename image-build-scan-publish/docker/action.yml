@@ -69,7 +69,7 @@ inputs:
     description: The target build stage to build
 runs:
   using: docker
-  image: docker://ghcr.io/easy-up/portage-action:belay-main-latest
+  image: docker://ghcr.io/easy-up/portage-cd-actions:belay-main-latest
   args: []
   env:
     CONTAINER_REGISTRY: ${{ inputs.container_registry }}

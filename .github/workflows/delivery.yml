@@ -53,7 +53,7 @@ jobs:
       - name: Set outputs
         id: vars
         run: |
-          IMAGE_REPO=ghcr.io/easy-up/portage-action
+          IMAGE_REPO=ghcr.io/easy-up/portage-cd-actions
           IMAGE_ARCH=${{ matrix.arch }}
           IMAGE_TAG=${GITHUB_SHA::8}
           PORTAGE_VERSION=$(cat PORTAGE_VERSION)
@@ -115,7 +115,7 @@ jobs:
       - name: Set variables
         id: vars
         run: |
-          IMAGE_REPO=ghcr.io/easy-up/portage-action
+          IMAGE_REPO=ghcr.io/easy-up/portage-cd-actions
           IMAGE_TAG=${GITHUB_SHA::8}
           # If on a git tag like vx.x.x, change the image tag to reflect
           if [[ $GITHUB_REF == refs/tags/v* ]]; then
@@ -156,7 +156,7 @@ jobs:
       - name: Tag as belay-main-latest
         if: github.ref == 'refs/heads/belay_main'
         run: |
-          IMAGE_REPO=ghcr.io/easy-up/portage-action
+          IMAGE_REPO=ghcr.io/easy-up/portage-cd-actions
           docker manifest create "$IMAGE_REPO:belay-main-latest" \
             --amend "${{ steps.vars.outputs.amd64_image_name }}" \
             --amend "${{ steps.vars.outputs.arm64_image_name }}"
@@ -173,6 +173,6 @@ jobs:
           echo ":white_check_mark: Manifest (Docker CLI): ${{ steps.vars.outputs.image_name }}" >> $GITHUB_STEP_SUMMARY
           echo ":white_check_mark: Manifest (Podman CLI): ${{ steps.vars.outputs.podman_image_name }}" >> $GITHUB_STEP_SUMMARY
           if [[ "${GITHUB_REF}" == "refs/heads/belay_main" ]]; then
-            echo ":label: Stable alias (Docker CLI): ghcr.io/easy-up/portage-action:belay-main-latest" >> $GITHUB_STEP_SUMMARY
-            echo ":label: Stable alias (Podman CLI): ghcr.io/easy-up/portage-action:podman-belay-main-latest" >> $GITHUB_STEP_SUMMARY
+            echo ":label: Stable alias (Docker CLI): ghcr.io/easy-up/portage-cd-actions:belay-main-latest" >> $GITHUB_STEP_SUMMARY
+            echo ":label: Stable alias (Podman CLI): ghcr.io/easy-up/portage-cd-actions:podman-belay-main-latest" >> $GITHUB_STEP_SUMMARY
           fi
